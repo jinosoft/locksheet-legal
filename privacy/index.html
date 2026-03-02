@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LockSheet Privacy Policy</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --maxw: 900px;
+      --pad: 16px;
+      --radius: 12px;
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial,
+                   "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      line-height: 1.6;
+    }
+    header {
+      padding: 22px var(--pad);
+      border-bottom: 1px solid rgba(127,127,127,.25);
+    }
+    .header-inner {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    main {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 24px var(--pad) 64px;
+    }
+    .lang {
+      display: inline-block;
+      padding: 6px 10px;
+      border: 1px solid rgba(127,127,127,.35);
+      border-radius: 999px;
+      font-size: 12px;
+      margin-right: 8px;
+      margin-bottom: 12px;
+      opacity: .9;
+    }
+    h1 {
+      margin: 0 0 6px 0;
+      font-size: 24px;
+      letter-spacing: -0.2px;
+    }
+    h2 {
+      margin-top: 28px;
+      font-size: 18px;
+      letter-spacing: -0.2px;
+    }
+    p, li {
+      font-size: 15px;
+    }
+    .card {
+      border: 1px solid rgba(127,127,127,.25);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin: 18px 0;
+      background: rgba(127,127,127,.06);
+    }
+    .notice {
+      background: rgba(255, 193, 7, 0.12);
+      border-left: 4px solid rgba(255, 193, 7, 0.9);
+      padding: 12px 14px;
+      margin-top: 12px;
+      border-radius: 8px;
+    }
+    .muted {
+      opacity: .8;
+      font-size: 13px;
+    }
+    footer {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 var(--pad) 40px;
+      border-top: 1px solid rgba(127,127,127,.25);
+    }
+    a {
+      color: inherit;
+    }
+    .lang-switch {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      white-space: nowrap;
+    }
+    .btn {
+      border: 1px solid rgba(127,127,127,.35);
+      background: transparent;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .btn[aria-pressed="true"] {
+      border-color: rgba(127,127,127,.75);
+      font-weight: 600;
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="header-inner">
+    <div>
+      <h1 id="page-title">LockSheet Privacy Policy</h1>
+      <div class="muted" id="last-updated">Last updated: 2026-03-02</div>
+    </div>
+
+    <div class="lang-switch" aria-label="Language">
+      <button class="btn" id="btn-ko" type="button" onclick="setLang('ko')">한국어</button>
+      <button class="btn" id="btn-en" type="button" onclick="setLang('en')">English</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ================= KO ================= -->
+  <section class="card" id="ko">
+    <span class="lang">KO</span>
+    <h2>개인정보처리방침</h2>
+    <p>
+      LockSheet(이하 “앱”)은 JinoSoft(이하 “개발자”)가 제공하는 계정/사이트 정보 관리 앱입니다.
+      개발자는 사용자의 프라이버시를 중요하게 생각하며, 본 방침을 통해 앱 이용 시 정보 처리 기준을 안내합니다.
+    </p>
+
+    <h2>1. 수집하는 정보</h2>
+    <p>
+      본 앱은 회원가입 없이 이용할 수 있으며, 개발자가 운영하는 별도 서버로 개인정보를 수집하거나 전송하지 않습니다.
+    </p>
+    <p>사용자가 앱에 직접 입력할 수 있는 정보는 다음과 같습니다.</p>
+    <ul>
+      <li>그룹 이름</li>
+      <li>카테고리 이름</li>
+      <li>사이트명 / 사이트 주소(URL)</li>
+      <li>로그인 ID</li>
+      <li>비밀번호 / 2차 비밀번호 / 패스키 메모</li>
+      <li>메모</li>
+      <li>백업 파일 및 PDF 내보내기 파일(사용자가 선택한 경우)</li>
+    </ul>
+    <p>
+      위 정보는 앱 기능 제공을 위한 사용자 입력 데이터이며, 기본적으로 사용자 기기 내부에만 저장됩니다.
+    </p>
+
+    <h2>2. 저장 및 처리 방법</h2>
+    <ul>
+      <li>사용자 데이터는 <strong>기기 내부 저장소</strong>에 저장됩니다.</li>
+      <li>PIN, 복구키, 생체인증 설정은 앱 잠금 해제 및 보안 기능 제공 목적으로만 사용됩니다.</li>
+      <li>백업(export) 시 데이터는 사용자가 선택한 파일로 저장됩니다.</li>
+      <li>복원(import) 시 사용자가 선택한 파일에서 데이터를 읽어와 기기에 반영합니다.</li>
+      <li>PDF 내보내기 시 선택한 옵션(비밀번호 숨김/부분표시/전체표시)에 따라 파일에 포함되는 내용이 달라질 수 있습니다.</li>
+    </ul>
+
+    <div class="notice">
+      데이터는 로컬 저장 방식입니다.
+      기기 변경, 초기화, 앱 삭제 시 데이터가 손실될 수 있으므로,
+      중요한 데이터는 정기적으로 백업해 주세요.
+      백업 비밀번호를 분실하면 해당 백업 파일은 복구할 수 없습니다.
+    </div>
+
+    <h2>3. 네트워크 사용</h2>
+    <ul>
+      <li>사이트 URL 저장 시 파비콘(사이트 아이콘) 조회를 위해 해당 사이트로 네트워크 요청이 발생할 수 있습니다.</li>
+      <li>앱 리뷰 이동, 이메일 문의, 인앱 결제 등 사용자가 선택한 기능은 외부 서비스(예: Google Play, 이메일 서비스)와 연동될 수 있습니다.</li>
+    </ul>
+
+    <h2>4. 제3자 제공 및 위탁</h2>
+    <ul>
+      <li>개발자는 사용자 입력 데이터를 임의로 제3자에게 판매/제공하지 않습니다.</li>
+      <li>다만, 사용자가 직접 선택한 기능(인앱 결제, 이메일 문의, 웹 이동) 이용 시 해당 서비스 제공자 정책이 적용될 수 있습니다.</li>
+    </ul>
+
+    <h2>5. 인앱 결제</h2>
+    <p>앱은 “개발자 응원하기” 목적의 인앱 결제 기능을 제공합니다.</p>
+    <ul>
+      <li>결제는 Google Play 결제 시스템을 통해 처리됩니다.</li>
+      <li>결제 수단 정보(카드번호 등)는 개발자가 수집하거나 저장하지 않습니다.</li>
+    </ul>
+
+    <h2>6. 아동의 개인정보</h2>
+    <p>
+      본 앱은 회원가입 기반 서비스가 아니며, 사용자의 이름/연락처 등 개인정보를 필수로 수집하지 않습니다.
+      입력 데이터는 기기 내부에 저장됩니다.
+    </p>
+
+    <h2>7. 문의 및 방침 변경</h2>
+    <ul>
+      <li>이메일: <a href="mailto:support@jinosoft.com">support@jinosoft.com</a></li>
+    </ul>
+    <p class="muted">
+      본 방침은 관련 법령, 기능 변경, 운영 정책 변경에 따라 업데이트될 수 있습니다.
+    </p>
+  </section>
+
+  <!-- ================= EN ================= -->
+  <section class="card" id="en">
+    <span class="lang">EN</span>
+    <h2>Privacy Policy</h2>
+    <p>
+      LockSheet (the “App”) is an account/site information manager provided by JinoSoft (the “Developer”).
+      The Developer values your privacy and explains how information is handled when you use the App.
+    </p>
+
+    <h2>1. Information We Collect</h2>
+    <p>
+      The App can be used without sign-up.
+      The Developer does not collect or transmit personal data to a Developer-managed backend.
+    </p>
+    <p>Users may voluntarily enter the following data in the App:</p>
+    <ul>
+      <li>Group names</li>
+      <li>Category names</li>
+      <li>Site name / Site URL</li>
+      <li>Username</li>
+      <li>Password / Secondary password / Passkey notes</li>
+      <li>Memo</li>
+      <li>Backup and PDF export files (when selected by the user)</li>
+    </ul>
+
+    <h2>2. Storage and Processing</h2>
+    <ul>
+      <li>All user data is stored <strong>locally on the user’s device</strong>.</li>
+      <li>PIN, recovery key, and biometric settings are used only for app security and authentication.</li>
+      <li>During export, data is written to a file selected by the user.</li>
+      <li>During restore, data is read from a user-selected file and applied locally.</li>
+      <li>PDF export content depends on user-selected visibility options (hidden/masked/full password display).</li>
+    </ul>
+
+    <div class="notice">
+      Data is stored locally on the device.
+      Data may be lost due to device changes, reset, or app uninstallation.
+      Please back up important data regularly.
+      If the backup password is lost, the backup file cannot be restored.
+    </div>
+
+    <h2>3. Network Use</h2>
+    <ul>
+      <li>When saving a site URL, the App may send a network request to that site to fetch its favicon (site icon).</li>
+      <li>Features initiated by the user (app review, email contact, in-app purchase) may involve third-party services such as Google Play or email providers.</li>
+    </ul>
+
+    <h2>4. Third-Party Sharing and Processing</h2>
+    <ul>
+      <li>The Developer does not sell or arbitrarily share user-entered data with third parties.</li>
+      <li>However, when users choose external features (billing, email contact, web navigation), those service providers’ policies apply.</li>
+    </ul>
+
+    <h2>5. In-App Purchases</h2>
+    <p>The App provides optional in-app purchases for supporting the developer.</p>
+    <ul>
+      <li>All payments are processed via Google Play Billing.</li>
+      <li>The Developer does not collect or store payment method details.</li>
+    </ul>
+
+    <h2>6. Children’s Privacy</h2>
+    <p>
+      The App does not require account registration and does not require users to submit personal identifiers such as names or contact details.
+      Entered data is stored locally on the user’s device.
+    </p>
+
+    <h2>7. Contact and Policy Updates</h2>
+    <ul>
+      <li>Email: <a href="mailto:support@jinosoft.com">support@jinosoft.com</a></li>
+    </ul>
+    <p class="muted">
+      This policy may be updated due to legal requirements, feature changes, or operational updates.
+    </p>
+  </section>
+</main>
+
+<footer>
+  <p class="muted">
+    © 2026 JinoSoft. This page is intended to be used as the LockSheet Privacy Policy URL.
+  </p>
+</footer>
+
+<script>
+  function applyLang(lang) {
+    var ko = document.getElementById('ko');
+    var en = document.getElementById('en');
+    var bko = document.getElementById('btn-ko');
+    var ben = document.getElementById('btn-en');
+    var pageTitle = document.getElementById('page-title');
+    var lastUpdated = document.getElementById('last-updated');
+
+    if (!ko || !en) return;
+
+    var isKo = (lang === 'ko');
+    ko.style.display = isKo ? 'block' : 'none';
+    en.style.display = isKo ? 'none' : 'block';
+
+    if (bko) bko.setAttribute('aria-pressed', isKo ? 'true' : 'false');
+    if (ben) ben.setAttribute('aria-pressed', isKo ? 'false' : 'true');
+
+    document.documentElement.setAttribute('lang', isKo ? 'ko' : 'en');
+
+    if (isKo) {
+      document.title = 'LockSheet 개인정보처리방침';
+      if (pageTitle) pageTitle.textContent = 'LockSheet 개인정보처리방침';
+      if (lastUpdated) lastUpdated.textContent = '최종 업데이트: 2026-03-02';
+    } else {
+      document.title = 'LockSheet Privacy Policy';
+      if (pageTitle) pageTitle.textContent = 'LockSheet Privacy Policy';
+      if (lastUpdated) lastUpdated.textContent = 'Last updated: 2026-03-02';
+    }
+  }
+
+  function detectLang() {
+    try {
+      var saved = localStorage.getItem('lang');
+      if (saved === 'ko' || saved === 'en') return saved;
+    } catch (e) {}
+    var lang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+    return lang.startsWith('ko') ? 'ko' : 'en';
+  }
+
+  function setLang(lang) {
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+    applyLang(lang);
+  }
+
+  applyLang(detectLang());
+</script>
+</body>
+</html>
