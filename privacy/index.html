@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -28,6 +28,7 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
+      flex-wrap: wrap;
     }
     main {
       max-width: var(--maxw);
@@ -85,10 +86,11 @@
       color: inherit;
     }
     .lang-switch {
-      display: inline-flex;
+      display: flex;
+      flex-wrap: wrap;
       gap: 8px;
-      align-items: center;
-      white-space: nowrap;
+      justify-content: flex-end;
+      max-width: 420px;
     }
     .btn {
       border: 1px solid rgba(127,127,127,.35);
@@ -110,19 +112,103 @@
   <div class="header-inner">
     <div>
       <h1 id="page-title">LockSheet Privacy Policy</h1>
-      <div class="muted" id="last-updated">Last updated: 2026-03-02</div>
+      <div class="muted" id="last-updated">Last updated: 2026-03-22</div>
     </div>
 
     <div class="lang-switch" aria-label="Language">
-      <button class="btn" id="btn-ko" type="button" onclick="setLang('ko')">한국어</button>
       <button class="btn" id="btn-en" type="button" onclick="setLang('en')">English</button>
+      <button class="btn" id="btn-ko" type="button" onclick="setLang('ko')">한국어</button>
+      <button class="btn" id="btn-zhcn" type="button" onclick="setLang('zhcn')">简体中文</button>
+      <button class="btn" id="btn-zhtw" type="button" onclick="setLang('zhtw')">繁體中文</button>
+      <button class="btn" id="btn-ja" type="button" onclick="setLang('ja')">日本語</button>
+      <button class="btn" id="btn-es419" type="button" onclick="setLang('es419')">Español (LATAM)</button>
+      <button class="btn" id="btn-ptbr" type="button" onclick="setLang('ptbr')">Português (BR)</button>
+      <button class="btn" id="btn-fr" type="button" onclick="setLang('fr')">Français</button>
+      <button class="btn" id="btn-de" type="button" onclick="setLang('de')">Deutsch</button>
+      <button class="btn" id="btn-id" type="button" onclick="setLang('id')">Bahasa Indonesia</button>
+      <button class="btn" id="btn-vi" type="button" onclick="setLang('vi')">Tiếng Việt</button>
     </div>
   </div>
 </header>
 
 <main>
+  <!-- ================= EN ================= -->
+  <section class="card policy-card" id="en" data-lang="en">
+    <span class="lang">EN</span>
+    <h2>Privacy Policy</h2>
+    <p>
+      LockSheet (the “App”) is a password manager for account and site information provided by JinoSoft (the “Developer”).
+      The Developer values your privacy and explains how information is handled when you use the App.
+    </p>
+
+    <h2>1. Information We Collect</h2>
+    <p>
+      The App can be used without sign-up.
+      The Developer does not collect or transmit personal data to a Developer-managed backend.
+    </p>
+    <p>Users may voluntarily enter and manage the following data in the App:</p>
+    <ul>
+      <li>Group names</li>
+      <li>Category names</li>
+      <li>Site name / Site URL</li>
+      <li>Username</li>
+      <li>Password / 2FA Password</li>
+      <li>Memo</li>
+    </ul>
+
+    <h2>2. Storage and Processing</h2>
+    <ul>
+      <li>All user data is stored <strong>locally on the user’s device</strong>.</li>
+      <li>PIN, recovery key, and biometric settings are used only for app security and authentication.</li>
+      <li>During backup export, data is written to a file selected by the user.</li>
+      <li>During restore, data is read from a user-selected backup file and applied locally.</li>
+      <li>Backup files and PDF export files are created only when the user explicitly runs an export action.</li>
+      <li>PDF export content depends on the visibility option selected by the user (hidden/masked/full password display).</li>
+    </ul>
+
+    <div class="notice">
+      Data is stored locally on the device.
+      Data may be lost due to device changes, reset, or app uninstallation.
+      Please back up important data regularly.
+      If the backup password is lost, the backup file cannot be restored.
+    </div>
+
+    <h2>3. Network Use</h2>
+    <ul>
+      <li>When saving a site URL, the App may send a network request to that site to fetch its favicon (site icon).</li>
+      <li>Features initiated by the user (app review, email contact, in-app purchase) may involve third-party services such as Google Play or email providers.</li>
+    </ul>
+
+    <h2>4. Third-Party Sharing and Processing</h2>
+    <ul>
+      <li>The Developer does not sell or share user-entered data with third parties.</li>
+      <li>When users choose external features (billing, email contact, web navigation), those service providers’ policies apply.</li>
+    </ul>
+
+    <h2>5. In-App Purchases</h2>
+    <p>The App provides optional in-app purchases for supporting the developer.</p>
+    <ul>
+      <li>All payments are processed via Google Play Billing.</li>
+      <li>The Developer does not collect or store payment method details.</li>
+    </ul>
+
+    <h2>6. Children’s Privacy</h2>
+    <p>
+      The App does not require account registration and does not require users to submit personal identifiers such as names or contact details.
+      Entered data is stored locally on the user’s device.
+    </p>
+
+    <h2>7. Contact and Policy Updates</h2>
+    <ul>
+      <li>Email: <a href="mailto:support@jinosoft.com">support@jinosoft.com</a></li>
+    </ul>
+    <p class="muted">
+      This policy may be updated due to legal requirements, feature changes, or operational updates.
+    </p>
+  </section>
+
   <!-- ================= KO ================= -->
-  <section class="card" id="ko">
+  <section class="card policy-card" id="ko" data-lang="ko">
     <span class="lang">KO</span>
     <h2>개인정보처리방침</h2>
     <p>
@@ -134,26 +220,23 @@
     <p>
       본 앱은 회원가입 없이 이용할 수 있으며, 개발자가 운영하는 별도 서버로 개인정보를 수집하거나 전송하지 않습니다.
     </p>
-    <p>사용자가 앱에 직접 입력할 수 있는 정보는 다음과 같습니다.</p>
+    <p>사용자가 앱에서 직접 입력하고 관리할 수 있는 정보는 다음과 같습니다.</p>
     <ul>
       <li>그룹 이름</li>
       <li>카테고리 이름</li>
       <li>사이트명 / 사이트 주소(URL)</li>
-      <li>로그인 ID</li>
-      <li>비밀번호 / 2차 비밀번호 / 패스키 메모</li>
+      <li>아이디</li>
+      <li>비밀번호 / 2차 비밀번호</li>
       <li>메모</li>
-      <li>백업 파일 및 PDF 내보내기 파일(사용자가 선택한 경우)</li>
     </ul>
-    <p>
-      위 정보는 앱 기능 제공을 위한 사용자 입력 데이터이며, 기본적으로 사용자 기기 내부에만 저장됩니다.
-    </p>
 
     <h2>2. 저장 및 처리 방법</h2>
     <ul>
       <li>사용자 데이터는 <strong>기기 내부 저장소</strong>에 저장됩니다.</li>
       <li>PIN, 복구키, 생체인증 설정은 앱 잠금 해제 및 보안 기능 제공 목적으로만 사용됩니다.</li>
-      <li>백업(export) 시 데이터는 사용자가 선택한 파일로 저장됩니다.</li>
-      <li>복원(import) 시 사용자가 선택한 파일에서 데이터를 읽어와 기기에 반영합니다.</li>
+      <li>백업 내보내기(export) 시 데이터는 사용자가 선택한 파일로 저장됩니다.</li>
+      <li>복원(restore) 시 사용자가 선택한 백업 파일에서 데이터를 읽어와 기기에 반영합니다.</li>
+      <li>백업 파일 및 PDF 내보내기 파일은 사용자가 직접 내보내기를 실행한 경우에만 생성됩니다.</li>
       <li>PDF 내보내기 시 선택한 옵션(비밀번호 숨김/부분표시/전체표시)에 따라 파일에 포함되는 내용이 달라질 수 있습니다.</li>
     </ul>
 
@@ -198,130 +281,733 @@
     </p>
   </section>
 
-  <!-- ================= EN ================= -->
-  <section class="card" id="en">
-    <span class="lang">EN</span>
-    <h2>Privacy Policy</h2>
+  <!-- ================= ZH-CN ================= -->
+  <section class="card policy-card" id="zhcn" data-lang="zhcn">
+    <span class="lang">ZH-CN</span>
+    <h2>隐私政策</h2>
     <p>
-      LockSheet (the “App”) is an account/site information manager provided by JinoSoft (the “Developer”).
-      The Developer values your privacy and explains how information is handled when you use the App.
+      LockSheet（以下简称“本应用”）是由 JinoSoft（以下简称“开发者”）提供的账号/网站信息管理应用。
+      开发者重视用户隐私，并通过本政策说明您在使用本应用时信息的处理方式。
     </p>
 
-    <h2>1. Information We Collect</h2>
+    <h2>1. 我们收集的信息</h2>
     <p>
-      The App can be used without sign-up.
-      The Developer does not collect or transmit personal data to a Developer-managed backend.
+      本应用无需注册即可使用，开发者不会将个人信息收集或传输到由开发者运营的独立服务器。
     </p>
-    <p>Users may voluntarily enter the following data in the App:</p>
+    <p>用户可自愿在应用中输入和管理以下信息：</p>
     <ul>
-      <li>Group names</li>
-      <li>Category names</li>
-      <li>Site name / Site URL</li>
-      <li>Username</li>
-      <li>Password / Secondary password / Passkey notes</li>
-      <li>Memo</li>
-      <li>Backup and PDF export files (when selected by the user)</li>
+      <li>分组名称</li>
+      <li>分类名称</li>
+      <li>网站名称 / 网站地址（URL）</li>
+      <li>用户名</li>
+      <li>密码 / 2FA 密码</li>
+      <li>备注</li>
     </ul>
 
-    <h2>2. Storage and Processing</h2>
+    <h2>2. 存储与处理方式</h2>
     <ul>
-      <li>All user data is stored <strong>locally on the user’s device</strong>.</li>
-      <li>PIN, recovery key, and biometric settings are used only for app security and authentication.</li>
-      <li>During export, data is written to a file selected by the user.</li>
-      <li>During restore, data is read from a user-selected file and applied locally.</li>
-      <li>PDF export content depends on user-selected visibility options (hidden/masked/full password display).</li>
+      <li>用户数据存储在<strong>设备本地存储</strong>中。</li>
+      <li>PIN、恢复密钥以及生物识别设置仅用于应用解锁与安全验证功能。</li>
+      <li>导出（export）时，数据会写入用户选择的文件。</li>
+      <li>导入/恢复（import）时，应用会从用户选择的文件中读取数据并恢复到设备中。</li>
+      <li>备份文件和 PDF 导出文件仅会在用户主动执行导出时创建。</li>
+      <li>导出 PDF 时，文件内容会根据用户选择的密码显示方式（隐藏/部分显示/完整显示）而有所不同。</li>
     </ul>
 
     <div class="notice">
-      Data is stored locally on the device.
-      Data may be lost due to device changes, reset, or app uninstallation.
-      Please back up important data regularly.
-      If the backup password is lost, the backup file cannot be restored.
+      数据采用本地存储方式。
+      更换设备、恢复出厂设置或卸载应用时，数据可能会丢失。
+      请定期备份重要数据。
+      如果遗失备份密码，将无法恢复对应的备份文件。
     </div>
 
-    <h2>3. Network Use</h2>
+    <h2>3. 网络使用</h2>
     <ul>
-      <li>When saving a site URL, the App may send a network request to that site to fetch its favicon (site icon).</li>
-      <li>Features initiated by the user (app review, email contact, in-app purchase) may involve third-party services such as Google Play or email providers.</li>
+      <li>保存网站 URL 时，为获取 favicon（网站图标），应用可能会向该网站发起网络请求。</li>
+      <li>前往应用评价、发送邮件咨询、应用内购买等由用户主动触发的功能，可能会与外部服务（例如 Google Play、邮件服务）交互。</li>
     </ul>
 
-    <h2>4. Third-Party Sharing and Processing</h2>
+    <h2>4. 向第三方提供及委托处理</h2>
     <ul>
-      <li>The Developer does not sell or arbitrarily share user-entered data with third parties.</li>
-      <li>However, when users choose external features (billing, email contact, web navigation), those service providers’ policies apply.</li>
+      <li>开发者不会任意向第三方出售或提供用户输入的数据。</li>
+      <li>但当用户主动使用应用内购买、邮件咨询、网页跳转等外部功能时，相应服务提供方的政策可能适用。</li>
     </ul>
 
-    <h2>5. In-App Purchases</h2>
-    <p>The App provides optional in-app purchases for supporting the developer.</p>
+    <h2>5. 应用内购买</h2>
+    <p>本应用提供用于支持开发者的可选应用内购买功能。</p>
     <ul>
-      <li>All payments are processed via Google Play Billing.</li>
-      <li>The Developer does not collect or store payment method details.</li>
+      <li>所有付款均通过 Google Play 结算系统处理。</li>
+      <li>开发者不会收集或保存支付方式信息（如银行卡信息）。</li>
     </ul>
 
-    <h2>6. Children’s Privacy</h2>
+    <h2>6. 儿童隐私</h2>
     <p>
-      The App does not require account registration and does not require users to submit personal identifiers such as names or contact details.
-      Entered data is stored locally on the user’s device.
+      本应用不是基于账号注册的服务，不会强制收集姓名、联系方式等个人身份信息。
+      用户输入的数据保存在设备本地。
     </p>
 
-    <h2>7. Contact and Policy Updates</h2>
+    <h2>7. 联系方式与政策更新</h2>
+    <ul>
+      <li>电子邮件：<a href="mailto:support@jinosoft.com">support@jinosoft.com</a></li>
+    </ul>
+    <p class="muted">
+      本政策可能会因相关法律法规、功能变更或运营政策调整而更新。
+    </p>
+  </section>
+
+  <!-- ================= ZH-TW ================= -->
+  <section class="card policy-card" id="zhtw" data-lang="zhtw">
+    <span class="lang">ZH-TW</span>
+    <h2>隱私權政策</h2>
+    <p>
+      LockSheet（以下稱「本應用程式」）是由 JinoSoft（以下稱「開發者」）提供的帳號/網站資訊管理應用程式。
+      開發者重視使用者隱私，並透過本政策說明您在使用本應用程式時資訊的處理方式。
+    </p>
+
+    <h2>1. 我們蒐集的資訊</h2>
+    <p>
+      本應用程式無須註冊即可使用，開發者不會將個人資訊蒐集或傳送至由開發者營運的獨立伺服器。
+    </p>
+    <p>使用者可自行在應用程式中輸入並管理以下資訊：</p>
+    <ul>
+      <li>群組名稱</li>
+      <li>分類名稱</li>
+      <li>網站名稱 / 網站網址（URL）</li>
+      <li>使用者名稱</li>
+      <li>密碼 / 2FA 密碼</li>
+      <li>備註</li>
+    </ul>
+
+    <h2>2. 儲存與處理方式</h2>
+    <ul>
+      <li>使用者資料會儲存在<strong>裝置本機儲存空間</strong>中。</li>
+      <li>PIN、復原金鑰以及生物辨識設定僅用於應用程式解鎖與安全驗證功能。</li>
+      <li>匯出（export）時，資料會寫入使用者選擇的檔案。</li>
+      <li>匯入/還原（import）時，應用程式會從使用者選擇的檔案讀取資料並還原到裝置中。</li>
+      <li>備份檔案及 PDF 匯出檔案僅會在使用者主動執行匯出時建立。</li>
+      <li>匯出 PDF 時，檔案內容會依照使用者選擇的密碼顯示方式（隱藏/部分顯示/完整顯示）而有所不同。</li>
+    </ul>
+
+    <div class="notice">
+      資料採本機儲存方式。
+      更換裝置、重設或解除安裝應用程式時，資料可能遺失。
+      請定期備份重要資料。
+      若遺失備份密碼，將無法還原對應的備份檔案。
+    </div>
+
+    <h2>3. 網路使用</h2>
+    <ul>
+      <li>儲存網站 URL 時，為取得 favicon（網站圖示），應用程式可能會向該網站發出網路請求。</li>
+      <li>前往應用程式評價、發送電子郵件詢問、應用程式內購買等由使用者主動啟動的功能，可能會與外部服務（例如 Google Play、電子郵件服務）互動。</li>
+    </ul>
+
+    <h2>4. 提供給第三方及委外處理</h2>
+    <ul>
+      <li>開發者不會任意向第三方出售或提供使用者輸入的資料。</li>
+      <li>但當使用者主動使用應用程式內購買、電子郵件詢問、網頁跳轉等外部功能時，相關服務提供者的政策可能適用。</li>
+    </ul>
+
+    <h2>5. 應用程式內購買</h2>
+    <p>本應用程式提供可選的應用程式內購買功能，供使用者支持開發者。</p>
+    <ul>
+      <li>所有付款均透過 Google Play 結帳系統處理。</li>
+      <li>開發者不會蒐集或保存付款方式資訊（如信用卡資訊）。</li>
+    </ul>
+
+    <h2>6. 兒童隱私</h2>
+    <p>
+      本應用程式不是以帳號註冊為基礎的服務，不會強制蒐集姓名、聯絡方式等個人識別資訊。
+      使用者輸入的資料會儲存在裝置本機。
+    </p>
+
+    <h2>7. 聯絡方式與政策更新</h2>
+    <ul>
+      <li>電子郵件：<a href="mailto:support@jinosoft.com">support@jinosoft.com</a></li>
+    </ul>
+    <p class="muted">
+      本政策可能會因相關法規、功能變更或營運政策調整而更新。
+    </p>
+  </section>
+
+  <!-- ================= JA ================= -->
+  <section class="card policy-card" id="ja" data-lang="ja">
+    <span class="lang">JA</span>
+    <h2>プライバシーポリシー</h2>
+    <p>
+      LockSheet（以下「本アプリ」）は、JinoSoft（以下「開発者」）が提供するアカウント/サイト情報管理アプリです。
+      開発者はユーザーのプライバシーを重視し、本方針で情報の取り扱い基準を説明します。
+    </p>
+
+    <h2>1. 収集する情報</h2>
+    <p>本アプリは登録不要で利用でき、開発者管理サーバーへ個人データを収集・送信しません。</p>
+    <p>ユーザーがアプリ内で入力・管理できる情報は次のとおりです。</p>
+    <ul>
+      <li>グループ名</li>
+      <li>カテゴリ名</li>
+      <li>サイト名 / サイトURL</li>
+      <li>ユーザー名</li>
+      <li>パスワード / 2FAパスワード</li>
+      <li>メモ</li>
+    </ul>
+
+    <h2>2. 保存および処理方法</h2>
+    <ul>
+      <li>ユーザーデータは<strong>端末ローカル</strong>に保存されます。</li>
+      <li>PIN、復旧キー、生体認証設定はアプリ保護と認証目的にのみ使用されます。</li>
+      <li>エクスポート時、データはユーザーが選択したファイルに保存されます。</li>
+      <li>復元時、ユーザーが選択したファイルからデータを読み込みます。</li>
+      <li>バックアップファイルおよびPDFエクスポートファイルは、ユーザーがエクスポートを実行した場合にのみ作成されます。</li>
+      <li>PDF出力内容は、パスワード表示オプション（非表示/一部表示/全表示）により異なります。</li>
+    </ul>
+
+    <div class="notice">
+      データはローカル保存方式です。
+      端末変更、初期化、アプリ削除時にデータが失われる可能性があるため、重要データは定期的にバックアップしてください。
+      バックアップ用パスワードを紛失すると、バックアップファイルは復元できません。
+    </div>
+
+    <h2>3. ネットワーク利用</h2>
+    <ul>
+      <li>サイトURL保存時、ファビコン取得のため対象サイトへネットワークリクエストが発生する場合があります。</li>
+      <li>レビュー、メール問い合わせ、アプリ内課金などユーザーが選択した機能は外部サービス（Google Play、メールサービス等）と連携する場合があります。</li>
+    </ul>
+
+    <h2>4. 第三者提供・委託</h2>
+    <ul>
+      <li>開発者はユーザー入力データを任意に第三者へ販売・提供しません。</li>
+      <li>ただし、ユーザーが選択した外部機能（課金、メール、Web移動）では各サービス提供者の方針が適用されます。</li>
+    </ul>
+
+    <h2>5. アプリ内課金</h2>
+    <p>本アプリは「開発者応援」のための任意のアプリ内課金を提供します。</p>
+    <ul>
+      <li>決済はGoogle Play Billingを通じて処理されます。</li>
+      <li>決済手段情報は開発者が収集・保存しません。</li>
+    </ul>
+
+    <h2>6. 子どものプライバシー</h2>
+    <p>
+      本アプリはアカウント登録を必須とせず、氏名や連絡先などの個人識別情報の提出を必須としていません。
+      入力データは端末内に保存されます。
+    </p>
+
+    <h2>7. お問い合わせと方針の更新</h2>
     <ul>
       <li>Email: <a href="mailto:support@jinosoft.com">support@jinosoft.com</a></li>
     </ul>
-    <p class="muted">
-      This policy may be updated due to legal requirements, feature changes, or operational updates.
+    <p class="muted">本方針は法令、機能、運用方針の変更により更新される場合があります。</p>
+  </section>
+
+  <!-- ================= ES-419 ================= -->
+  <section class="card policy-card" id="es419" data-lang="es419">
+    <span class="lang">ES-419</span>
+    <h2>Política de privacidad</h2>
+    <p>
+      LockSheet (la "App") es una aplicación de gestión de cuentas/sitios proporcionada por JinoSoft (el "Desarrollador").
+      El Desarrollador valora tu privacidad y explica cómo se maneja la información al usar la App.
     </p>
+
+    <h2>1. Información que recopilamos</h2>
+    <p>La App se puede usar sin registro y no recopila ni transmite datos personales a un backend gestionado por el Desarrollador.</p>
+    <p>El usuario puede ingresar y administrar voluntariamente lo siguiente en la app:</p>
+    <ul>
+      <li>Nombres de grupos</li>
+      <li>Nombres de categorías</li>
+      <li>Nombre del sitio / URL del sitio</li>
+      <li>Nombre de usuario</li>
+      <li>Contraseña / Contraseña 2FA</li>
+      <li>Nota</li>
+    </ul>
+
+    <h2>2. Almacenamiento y tratamiento</h2>
+    <ul>
+      <li>Todos los datos se almacenan <strong>localmente en el dispositivo</strong>.</li>
+      <li>PIN, clave de recuperación y biometría se usan solo para seguridad/autenticación.</li>
+      <li>Al exportar, los datos se escriben en el archivo elegido por el usuario.</li>
+      <li>Al restaurar, los datos se leen desde el archivo seleccionado y se aplican localmente.</li>
+      <li>Los archivos de respaldo y exportación PDF solo se crean cuando el usuario ejecuta la exportación.</li>
+      <li>El contenido del PDF depende de la visibilidad de contraseña elegida (oculta/parcial/completa).</li>
+    </ul>
+
+    <div class="notice">
+      Los datos se guardan localmente.
+      Pueden perderse por cambio de dispositivo, restablecimiento o desinstalación.
+      Haz respaldos periódicos de datos importantes.
+      Si pierdes la contraseña de respaldo, no podrás restaurar ese archivo.
+    </div>
+
+    <h2>3. Uso de red</h2>
+    <ul>
+      <li>Al guardar una URL, la App puede hacer una solicitud de red para obtener el favicon del sitio.</li>
+      <li>Funciones iniciadas por el usuario (reseña, correo, compra dentro de la app) pueden usar servicios de terceros como Google Play o proveedores de correo.</li>
+    </ul>
+
+    <h2>4. Compartición y terceros</h2>
+    <ul>
+      <li>El Desarrollador no vende ni comparte arbitrariamente los datos ingresados por el usuario.</li>
+      <li>Si el usuario usa funciones externas (facturación, correo, navegación web), aplican las políticas de esos proveedores.</li>
+    </ul>
+
+    <h2>5. Compras dentro de la app</h2>
+    <p>La App ofrece compras opcionales para apoyar al desarrollador.</p>
+    <ul>
+      <li>Los pagos se procesan mediante Google Play Billing.</li>
+      <li>El Desarrollador no recopila ni almacena datos del método de pago.</li>
+    </ul>
+
+    <h2>6. Privacidad de menores</h2>
+    <p>
+      La App no requiere registro de cuenta ni exige datos de identificación personal como nombre o contacto.
+      Los datos ingresados se almacenan localmente en el dispositivo.
+    </p>
+
+    <h2>7. Contacto y actualizaciones</h2>
+    <ul>
+      <li>Email: <a href="mailto:support@jinosoft.com">support@jinosoft.com</a></li>
+    </ul>
+    <p class="muted">Esta política puede actualizarse por cambios legales, funcionales u operativos.</p>
+  </section>
+
+  <!-- ================= PT-BR ================= -->
+  <section class="card policy-card" id="ptbr" data-lang="ptbr">
+    <span class="lang">PT-BR</span>
+    <h2>Política de privacidade</h2>
+    <p>
+      LockSheet (o "App") é um gerenciador de contas/sites fornecido pela JinoSoft (o "Desenvolvedor").
+      O Desenvolvedor valoriza sua privacidade e explica como as informações são tratadas ao usar o App.
+    </p>
+
+    <h2>1. Informações que coletamos</h2>
+    <p>O App pode ser usado sem cadastro e não coleta nem transmite dados pessoais para um backend gerenciado pelo Desenvolvedor.</p>
+    <p>O usuário pode inserir e gerenciar voluntariamente os seguintes dados no app:</p>
+    <ul>
+      <li>Nomes de grupos</li>
+      <li>Nomes de categorias</li>
+      <li>Nome do site / URL do site</li>
+      <li>Nome de usuário</li>
+      <li>Senha / Senha 2FA</li>
+      <li>Nota</li>
+    </ul>
+
+    <h2>2. Armazenamento e processamento</h2>
+    <ul>
+      <li>Todos os dados são armazenados <strong>localmente no dispositivo</strong>.</li>
+      <li>PIN, chave de recuperação e biometria são usados apenas para segurança/autenticação.</li>
+      <li>Na exportação, os dados são gravados no arquivo escolhido pelo usuário.</li>
+      <li>Na restauração, os dados são lidos do arquivo selecionado e aplicados localmente.</li>
+      <li>Os arquivos de backup e exportação PDF são criados somente quando o usuário executa a exportação.</li>
+      <li>O conteúdo do PDF depende da opção de visibilidade da senha (oculta/parcial/completa).</li>
+    </ul>
+
+    <div class="notice">
+      Os dados ficam armazenados localmente.
+      Eles podem ser perdidos em troca de dispositivo, redefinição ou desinstalação.
+      Faça backup regular dos dados importantes.
+      Se a senha do backup for perdida, o arquivo não poderá ser restaurado.
+    </div>
+
+    <h2>3. Uso de rede</h2>
+    <ul>
+      <li>Ao salvar uma URL, o App pode enviar uma solicitação ao site para obter o favicon.</li>
+      <li>Recursos iniciados pelo usuário (avaliação, e-mail, compra no app) podem envolver serviços de terceiros como Google Play ou provedores de e-mail.</li>
+    </ul>
+
+    <h2>4. Compartilhamento com terceiros</h2>
+    <ul>
+      <li>O Desenvolvedor não vende nem compartilha arbitrariamente dados inseridos pelo usuário.</li>
+      <li>Ao usar recursos externos (cobrança, e-mail, navegação web), aplicam-se as políticas desses provedores.</li>
+    </ul>
+
+    <h2>5. Compras no app</h2>
+    <p>O App oferece compras opcionais para apoiar o desenvolvedor.</p>
+    <ul>
+      <li>Os pagamentos são processados via Google Play Billing.</li>
+      <li>O Desenvolvedor não coleta nem armazena dados de método de pagamento.</li>
+    </ul>
+
+    <h2>6. Privacidade de crianças</h2>
+    <p>
+      O App não exige cadastro de conta nem envio obrigatório de identificadores pessoais como nome ou contato.
+      Os dados inseridos são armazenados localmente no dispositivo.
+    </p>
+
+    <h2>7. Contato e atualizações da política</h2>
+    <ul>
+      <li>Email: <a href="mailto:support@jinosoft.com">support@jinosoft.com</a></li>
+    </ul>
+    <p class="muted">Esta política pode ser atualizada por exigências legais, mudanças de recurso ou operação.</p>
+  </section>
+
+  <!-- ================= FR ================= -->
+  <section class="card policy-card" id="fr" data-lang="fr">
+    <span class="lang">FR</span>
+    <h2>Politique de confidentialité</h2>
+    <p>
+      LockSheet (l'"Application") est un gestionnaire d'informations de comptes/sites fourni par JinoSoft (le "Développeur").
+      Le Développeur accorde une grande importance à votre vie privée et explique ici le traitement des informations.
+    </p>
+
+    <h2>1. Informations collectées</h2>
+    <p>L'application peut être utilisée sans inscription et ne collecte/transmet pas de données personnelles vers un backend géré par le Développeur.</p>
+    <p>L'utilisateur peut saisir et gérer volontairement les données suivantes dans l’application :</p>
+    <ul>
+      <li>Noms de groupes</li>
+      <li>Noms de catégories</li>
+      <li>Nom du site / URL du site</li>
+      <li>Nom d'utilisateur</li>
+      <li>Mot de passe / Mot de passe 2FA</li>
+      <li>Note</li>
+    </ul>
+
+    <h2>2. Stockage et traitement</h2>
+    <ul>
+      <li>Toutes les données sont stockées <strong>localement sur l'appareil</strong>.</li>
+      <li>PIN, clé de récupération et biométrie sont utilisés uniquement pour la sécurité et l'authentification.</li>
+      <li>À l'export, les données sont écrites dans le fichier choisi par l'utilisateur.</li>
+      <li>À la restauration, les données sont lues depuis le fichier sélectionné et appliquées localement.</li>
+      <li>Les fichiers de sauvegarde et d’export PDF ne sont créés que lorsque l’utilisateur lance l’exportation.</li>
+      <li>Le contenu PDF dépend de l'option d'affichage du mot de passe (masqué/partiel/complet).</li>
+    </ul>
+
+    <div class="notice">
+      Les données sont stockées localement.
+      Elles peuvent être perdues en cas de changement d'appareil, réinitialisation ou désinstallation.
+      Sauvegardez régulièrement les données importantes.
+      Si le mot de passe de sauvegarde est perdu, le fichier ne peut pas être restauré.
+    </div>
+
+    <h2>3. Utilisation réseau</h2>
+    <ul>
+      <li>Lors de l'enregistrement d'une URL, l'application peut envoyer une requête réseau au site pour récupérer son favicon.</li>
+      <li>Les fonctionnalités lancées par l'utilisateur (avis, e-mail, achat intégré) peuvent impliquer des services tiers comme Google Play ou des fournisseurs e-mail.</li>
+    </ul>
+
+    <h2>4. Partage avec des tiers</h2>
+    <ul>
+      <li>Le Développeur ne vend pas et ne partage pas arbitrairement les données saisies par l'utilisateur.</li>
+      <li>Pour les fonctions externes (facturation, e-mail, navigation web), les politiques des prestataires concernés s'appliquent.</li>
+    </ul>
+
+    <h2>5. Achats intégrés</h2>
+    <p>L'application propose des achats intégrés facultatifs pour soutenir le développeur.</p>
+    <ul>
+      <li>Les paiements sont traités via Google Play Billing.</li>
+      <li>Le Développeur ne collecte ni ne stocke les informations de paiement.</li>
+    </ul>
+
+    <h2>6. Vie privée des enfants</h2>
+    <p>
+      L'application n'exige pas d'inscription de compte ni de données d'identification personnelle telles que nom ou contact.
+      Les données saisies sont stockées localement sur l'appareil.
+    </p>
+
+    <h2>7. Contact et mise à jour</h2>
+    <ul>
+      <li>Email : <a href="mailto:support@jinosoft.com">support@jinosoft.com</a></li>
+    </ul>
+    <p class="muted">Cette politique peut être mise à jour selon les exigences légales, les changements de fonctionnalités ou d'exploitation.</p>
+  </section>
+
+  <!-- ================= DE ================= -->
+  <section class="card policy-card" id="de" data-lang="de">
+    <span class="lang">DE</span>
+    <h2>Datenschutzrichtlinie</h2>
+    <p>
+      LockSheet (die "App") ist ein Konten-/Website-Informationsmanager von JinoSoft (dem "Entwickler").
+      Der Entwickler legt großen Wert auf Datenschutz und erläutert hier, wie Informationen verarbeitet werden.
+    </p>
+
+    <h2>1. Erfasste Informationen</h2>
+    <p>Die App kann ohne Registrierung genutzt werden und erfasst/überträgt keine personenbezogenen Daten an ein vom Entwickler verwaltetes Backend.</p>
+    <p>Nutzer können in der App freiwillig folgende Daten eingeben und verwalten:</p>
+    <ul>
+      <li>Gruppennamen</li>
+      <li>Kategorienamen</li>
+      <li>Websitename / Website-URL</li>
+      <li>Benutzername</li>
+      <li>Passwort / 2FA-Passwort</li>
+      <li>Notiz</li>
+    </ul>
+
+    <h2>2. Speicherung und Verarbeitung</h2>
+    <ul>
+      <li>Alle Nutzerdaten werden <strong>lokal auf dem Gerät</strong> gespeichert.</li>
+      <li>PIN, Wiederherstellungsschlüssel und Biometrie werden nur für Sicherheit und Authentifizierung genutzt.</li>
+      <li>Beim Export werden Daten in die vom Nutzer gewählte Datei geschrieben.</li>
+      <li>Bei der Wiederherstellung werden Daten aus der gewählten Datei gelesen und lokal angewendet.</li>
+      <li>Sicherungs- und PDF-Exportdateien werden nur erstellt, wenn der Nutzer den Export ausdrücklich ausführt.</li>
+      <li>Der PDF-Inhalt hängt von der gewählten Passwortsichtbarkeit ab (versteckt/teilweise/vollständig).</li>
+    </ul>
+
+    <div class="notice">
+      Daten werden lokal gespeichert.
+      Bei Gerätewechsel, Zurücksetzen oder Deinstallation können Daten verloren gehen.
+      Bitte wichtige Daten regelmäßig sichern.
+      Wenn das Sicherungskennwort verloren geht, kann die Sicherungsdatei nicht wiederhergestellt werden.
+    </div>
+
+    <h2>3. Netzwerknutzung</h2>
+    <ul>
+      <li>Beim Speichern einer URL kann die App eine Netzwerkanfrage an die Website senden, um das Favicon abzurufen.</li>
+      <li>Vom Nutzer ausgelöste Funktionen (Bewertung, E-Mail-Kontakt, In-App-Kauf) können Drittanbieter wie Google Play oder E-Mail-Dienste einbeziehen.</li>
+    </ul>
+
+    <h2>4. Weitergabe an Dritte</h2>
+    <ul>
+      <li>Der Entwickler verkauft oder teilt vom Nutzer eingegebene Daten nicht willkürlich mit Dritten.</li>
+      <li>Bei Nutzung externer Funktionen (Abrechnung, E-Mail, Web-Navigation) gelten die Richtlinien der jeweiligen Anbieter.</li>
+    </ul>
+
+    <h2>5. In-App-Käufe</h2>
+    <p>Die App bietet optionale In-App-Käufe zur Unterstützung des Entwicklers.</p>
+    <ul>
+      <li>Zahlungen werden über Google Play Billing abgewickelt.</li>
+      <li>Der Entwickler erfasst oder speichert keine Zahlungsdaten.</li>
+    </ul>
+
+    <h2>6. Datenschutz von Kindern</h2>
+    <p>
+      Die App erfordert keine Kontoregistrierung und keine verpflichtende Eingabe personenbezogener Identifikatoren wie Name oder Kontakt.
+      Eingegebene Daten werden lokal auf dem Gerät gespeichert.
+    </p>
+
+    <h2>7. Kontakt und Aktualisierung</h2>
+    <ul>
+      <li>Email: <a href="mailto:support@jinosoft.com">support@jinosoft.com</a></li>
+    </ul>
+    <p class="muted">Diese Richtlinie kann aufgrund rechtlicher Anforderungen oder Funktions-/Betriebsänderungen aktualisiert werden.</p>
+  </section>
+
+  <!-- ================= ID ================= -->
+  <section class="card policy-card" id="id" data-lang="id">
+    <span class="lang">ID</span>
+    <h2>Kebijakan Privasi</h2>
+    <p>
+      LockSheet ("Aplikasi") adalah pengelola informasi akun/situs yang disediakan oleh JinoSoft ("Pengembang").
+      Pengembang menghargai privasi pengguna dan menjelaskan bagaimana informasi diproses saat menggunakan aplikasi.
+    </p>
+
+    <h2>1. Informasi yang Dikumpulkan</h2>
+    <p>Aplikasi dapat digunakan tanpa pendaftaran dan tidak mengumpulkan/mengirim data pribadi ke backend yang dikelola Pengembang.</p>
+    <p>Pengguna dapat memasukkan dan mengelola data berikut secara sukarela di aplikasi:</p>
+    <ul>
+      <li>Nama grup</li>
+      <li>Nama kategori</li>
+      <li>Nama situs / URL situs</li>
+      <li>Nama pengguna</li>
+      <li>Kata sandi / Kata sandi 2FA</li>
+      <li>Catatan</li>
+    </ul>
+
+    <h2>2. Penyimpanan dan Pemrosesan</h2>
+    <ul>
+      <li>Semua data pengguna disimpan <strong>secara lokal di perangkat</strong>.</li>
+      <li>PIN, kunci pemulihan, dan biometrik digunakan hanya untuk keamanan dan autentikasi.</li>
+      <li>Saat ekspor, data ditulis ke file yang dipilih pengguna.</li>
+      <li>Saat pemulihan, data dibaca dari file yang dipilih dan diterapkan secara lokal.</li>
+      <li>File cadangan dan file ekspor PDF hanya dibuat ketika pengguna menjalankan ekspor.</li>
+      <li>Konten PDF bergantung pada opsi visibilitas kata sandi yang dipilih (tersembunyi/sebagian/penuh).</li>
+    </ul>
+
+    <div class="notice">
+      Data disimpan secara lokal.
+      Data dapat hilang karena ganti perangkat, reset, atau uninstall aplikasi.
+      Harap lakukan cadangan berkala untuk data penting.
+      Jika kata sandi cadangan hilang, file cadangan tidak dapat dipulihkan.
+    </div>
+
+    <h2>3. Penggunaan Jaringan</h2>
+    <ul>
+      <li>Saat menyimpan URL situs, aplikasi dapat mengirim permintaan jaringan ke situs tersebut untuk mengambil favicon.</li>
+      <li>Fitur yang dipicu pengguna (ulasan aplikasi, email, pembelian dalam aplikasi) dapat melibatkan layanan pihak ketiga seperti Google Play atau penyedia email.</li>
+    </ul>
+
+    <h2>4. Berbagi dengan Pihak Ketiga</h2>
+    <ul>
+      <li>Pengembang tidak menjual atau membagikan data input pengguna secara sewenang-wenang kepada pihak ketiga.</li>
+      <li>Untuk fitur eksternal (billing, email, web), kebijakan penyedia layanan terkait akan berlaku.</li>
+    </ul>
+
+    <h2>5. Pembelian Dalam Aplikasi</h2>
+    <p>Aplikasi menyediakan pembelian dalam aplikasi opsional untuk mendukung pengembang.</p>
+    <ul>
+      <li>Pembayaran diproses melalui Google Play Billing.</li>
+      <li>Pengembang tidak mengumpulkan atau menyimpan data metode pembayaran.</li>
+    </ul>
+
+    <h2>6. Privasi Anak</h2>
+    <p>
+      Aplikasi tidak mewajibkan pendaftaran akun dan tidak mewajibkan data identitas pribadi seperti nama atau kontak.
+      Data yang dimasukkan disimpan secara lokal di perangkat pengguna.
+    </p>
+
+    <h2>7. Kontak dan Pembaruan Kebijakan</h2>
+    <ul>
+      <li>Email: <a href="mailto:support@jinosoft.com">support@jinosoft.com</a></li>
+    </ul>
+    <p class="muted">Kebijakan ini dapat diperbarui sesuai perubahan hukum, fitur, atau operasional.</p>
+  </section>
+
+  <!-- ================= VI ================= -->
+  <section class="card policy-card" id="vi" data-lang="vi">
+    <span class="lang">VI</span>
+    <h2>Chính sách quyền riêng tư</h2>
+    <p>
+      LockSheet ("Ứng dụng") là ứng dụng quản lý thông tin tài khoản/trang web do JinoSoft ("Nhà phát triển") cung cấp.
+      Nhà phát triển coi trọng quyền riêng tư của người dùng và giải thích cách xử lý thông tin khi sử dụng ứng dụng.
+    </p>
+
+    <h2>1. Thông tin được thu thập</h2>
+    <p>Ứng dụng có thể dùng không cần đăng ký và không thu thập/truyền dữ liệu cá nhân lên backend do Nhà phát triển quản lý.</p>
+    <p>Người dùng có thể tự nguyện nhập và quản lý các dữ liệu sau trong ứng dụng:</p>
+    <ul>
+      <li>Tên nhóm</li>
+      <li>Tên danh mục</li>
+      <li>Tên trang web / URL trang web</li>
+      <li>Tên người dùng</li>
+      <li>Mật khẩu / Mật khẩu 2FA</li>
+      <li>Ghi chú</li>
+    </ul>
+
+    <h2>2. Lưu trữ và xử lý</h2>
+    <ul>
+      <li>Tất cả dữ liệu được lưu <strong>cục bộ trên thiết bị</strong>.</li>
+      <li>PIN, khóa khôi phục và cài đặt sinh trắc học chỉ dùng cho bảo mật/xác thực ứng dụng.</li>
+      <li>Khi xuất, dữ liệu được ghi vào tệp do người dùng chọn.</li>
+      <li>Khi khôi phục, dữ liệu được đọc từ tệp do người dùng chọn và áp dụng cục bộ.</li>
+      <li>Tệp sao lưu và tệp xuất PDF chỉ được tạo khi người dùng chủ động thực hiện xuất dữ liệu.</li>
+      <li>Nội dung PDF phụ thuộc vào tùy chọn hiển thị mật khẩu (ẩn/một phần/đầy đủ).</li>
+    </ul>
+
+    <div class="notice">
+      Dữ liệu được lưu cục bộ trên thiết bị.
+      Dữ liệu có thể bị mất khi đổi thiết bị, đặt lại hoặc gỡ cài đặt ứng dụng.
+      Hãy sao lưu dữ liệu quan trọng định kỳ.
+      Nếu mất mật khẩu sao lưu, tệp sao lưu sẽ không thể khôi phục.
+    </div>
+
+    <h2>3. Sử dụng mạng</h2>
+    <ul>
+      <li>Khi lưu URL trang web, ứng dụng có thể gửi yêu cầu mạng đến trang đó để lấy favicon.</li>
+      <li>Các tính năng do người dùng chủ động sử dụng (đánh giá app, email liên hệ, mua hàng trong ứng dụng) có thể liên quan đến dịch vụ bên thứ ba như Google Play hoặc nhà cung cấp email.</li>
+    </ul>
+
+    <h2>4. Chia sẻ với bên thứ ba</h2>
+    <ul>
+      <li>Nhà phát triển không bán hoặc chia sẻ tùy tiện dữ liệu do người dùng nhập cho bên thứ ba.</li>
+      <li>Khi dùng tính năng bên ngoài (thanh toán, email, mở web), chính sách của các nhà cung cấp dịch vụ đó sẽ được áp dụng.</li>
+    </ul>
+
+    <h2>5. Mua hàng trong ứng dụng</h2>
+    <p>Ứng dụng cung cấp mua hàng trong ứng dụng tùy chọn để ủng hộ nhà phát triển.</p>
+    <ul>
+      <li>Thanh toán được xử lý qua Google Play Billing.</li>
+      <li>Nhà phát triển không thu thập hoặc lưu thông tin phương thức thanh toán.</li>
+    </ul>
+
+    <h2>6. Quyền riêng tư trẻ em</h2>
+    <p>
+      Ứng dụng không yêu cầu đăng ký tài khoản và không bắt buộc người dùng cung cấp dữ liệu nhận dạng cá nhân như tên hoặc thông tin liên hệ.
+      Dữ liệu được nhập sẽ được lưu cục bộ trên thiết bị.
+    </p>
+
+    <h2>7. Liên hệ và cập nhật chính sách</h2>
+    <ul>
+      <li>Email: <a href="mailto:support@jinosoft.com">support@jinosoft.com</a></li>
+    </ul>
+    <p class="muted">Chính sách này có thể được cập nhật theo yêu cầu pháp lý, thay đổi tính năng hoặc thay đổi vận hành.</p>
   </section>
 </main>
 
 <footer>
   <p class="muted">
-    © 2026 JinoSoft. This page is intended to be used as the LockSheet Privacy Policy URL.
+    © 2026 JinoSoft. Privacy Policy for LockSheet.
   </p>
 </footer>
 
 <script>
+  var supportedLangs = ['en', 'ko', 'zhcn', 'zhtw', 'ja', 'es419', 'ptbr', 'fr', 'de', 'id', 'vi'];
+
+  var pageTitleMap = {
+    en: 'LockSheet Privacy Policy',
+    ko: 'LockSheet 개인정보처리방침',
+    zhcn: 'LockSheet 隐私政策',
+    zhtw: 'LockSheet 隱私權政策',
+    ja: 'LockSheet プライバシーポリシー',
+    es419: 'Política de privacidad de LockSheet',
+    ptbr: 'Política de privacidade do LockSheet',
+    fr: 'Politique de confidentialité de LockSheet',
+    de: 'LockSheet Datenschutzrichtlinie',
+    id: 'Kebijakan Privasi LockSheet',
+    vi: 'Chính sách quyền riêng tư LockSheet'
+  };
+
+  var lastUpdatedMap = {
+    en: 'Last updated: 2026-03-22',
+    ko: '최종 업데이트: 2026-03-22',
+    zhcn: '最后更新：2026-03-22',
+    zhtw: '最後更新：2026-03-22',
+    ja: '最終更新: 2026-03-22',
+    es419: 'Última actualización: 2026-03-22',
+    ptbr: 'Última atualização: 2026-03-22',
+    fr: 'Dernière mise à jour : 2026-03-22',
+    de: 'Letzte Aktualisierung: 2026-03-22',
+    id: 'Terakhir diperbarui: 2026-03-22',
+    vi: 'Cập nhật lần cuối: 2026-03-22'
+  };
+
   function applyLang(lang) {
-    var ko = document.getElementById('ko');
-    var en = document.getElementById('en');
-    var bko = document.getElementById('btn-ko');
-    var ben = document.getElementById('btn-en');
+    if (supportedLangs.indexOf(lang) < 0) lang = 'en';
+
+    var sections = document.querySelectorAll('.policy-card');
+    for (var i = 0; i < sections.length; i++) {
+      var match = sections[i].getAttribute('data-lang') === lang;
+      sections[i].style.display = match ? 'block' : 'none';
+    }
+
+    for (var j = 0; j < supportedLangs.length; j++) {
+      var code = supportedLangs[j];
+      var button = document.getElementById('btn-' + code);
+      if (button) button.setAttribute('aria-pressed', code === lang ? 'true' : 'false');
+    }
+
     var pageTitle = document.getElementById('page-title');
     var lastUpdated = document.getElementById('last-updated');
+    var titleText = pageTitleMap[lang] || pageTitleMap.en;
+    var updatedText = lastUpdatedMap[lang] || lastUpdatedMap.en;
 
-    if (!ko || !en) return;
-
-    var isKo = (lang === 'ko');
-    ko.style.display = isKo ? 'block' : 'none';
-    en.style.display = isKo ? 'none' : 'block';
-
-    if (bko) bko.setAttribute('aria-pressed', isKo ? 'true' : 'false');
-    if (ben) ben.setAttribute('aria-pressed', isKo ? 'false' : 'true');
-
-    document.documentElement.setAttribute('lang', isKo ? 'ko' : 'en');
-
-    if (isKo) {
-      document.title = 'LockSheet 개인정보처리방침';
-      if (pageTitle) pageTitle.textContent = 'LockSheet 개인정보처리방침';
-      if (lastUpdated) lastUpdated.textContent = '최종 업데이트: 2026-03-02';
-    } else {
-      document.title = 'LockSheet Privacy Policy';
-      if (pageTitle) pageTitle.textContent = 'LockSheet Privacy Policy';
-      if (lastUpdated) lastUpdated.textContent = 'Last updated: 2026-03-02';
-    }
+    document.documentElement.setAttribute(
+      'lang',
+      lang === 'es419' ? 'es-419' :
+      (lang === 'ptbr' ? 'pt-BR' :
+      (lang === 'zhcn' ? 'zh-CN' :
+      (lang === 'zhtw' ? 'zh-TW' : lang)))
+    );
+    document.title = titleText;
+    if (pageTitle) pageTitle.textContent = titleText;
+    if (lastUpdated) lastUpdated.textContent = updatedText;
   }
 
   function detectLang() {
-    try {
-      var saved = localStorage.getItem('lang');
-      if (saved === 'ko' || saved === 'en') return saved;
-    } catch (e) {}
-    var lang = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
-    return lang.startsWith('ko') ? 'ko' : 'en';
+    var nav = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+    if (nav.indexOf('ko') === 0) return 'ko';
+    if (nav.indexOf('zh') === 0) {
+      if (nav.indexOf('zh-tw') === 0 || nav.indexOf('zh-hk') === 0 || nav.indexOf('zh-mo') === 0 || nav.indexOf('zh-hant') === 0) {
+        return 'zhtw';
+      }
+      return 'zhcn';
+    }
+    if (nav.indexOf('ja') === 0) return 'ja';
+    if (nav.indexOf('es') === 0) return 'es419';
+    if (nav.indexOf('pt') === 0) return 'ptbr';
+    if (nav.indexOf('fr') === 0) return 'fr';
+    if (nav.indexOf('de') === 0) return 'de';
+    if (nav.indexOf('id') === 0) return 'id';
+    if (nav.indexOf('vi') === 0) return 'vi';
+    return 'en';
   }
 
   function setLang(lang) {
-    try { localStorage.setItem('lang', lang); } catch (e) {}
     applyLang(lang);
   }
 
